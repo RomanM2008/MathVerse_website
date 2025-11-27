@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Куб (Гексаэдр) - MathVerse Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Определение универсальных переменных для цветов */
+        :root {
+            --diagonal-color: #E0E0E0; 
+            --edge-label-color: #E0E0E0; 
+        }
+        [data-theme="light"] {
+            --diagonal-color: #7C7CEF; 
+            --edge-label-color: #7C7CEF; 
+        }
+        
+        /* Выделение жирного текста в контенте */
+        .content-side p strong {
+            color: var(--accent) !important; 
+            font-weight: 700 !important;    
+        }
+
+        /* Локальные стили для детальных страниц */
+        body { display: flex; align-items: center; justify-content: center; padding: 20px; min-height: 100vh;}
+        .details-card {
+            max-width: 900px; width: 100%;
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px;
+            padding: 40px;
+        }
+        .illustration { display: flex; justify-content: center; align-items: center; }
+        .illustration svg { 
+            width: 400px; 
+            height: 400px;
+            
+            filter: drop-shadow(0 0 15px var(--accent-glow)); 
+            animation: float 6s ease-in-out infinite; 
+            transform: rotateX(5deg) rotateY(-5deg); 
+        }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--text-sec);
+            margin-bottom: 20px; font-weight: 500; transition: 0.3s;
+        }
+        .back-link:hover { color: var(--accent); transform: translateX(-5px); }
+        
+        .formula-box {
+            background: var(--shape-bg); border: 1px solid var(--glass-border);
+            padding: 15px; border-radius: 10px; margin-bottom: 15px;
+            border-left: 4px solid var(--accent);
+        }
+        .formula-box code { 
+            font-size: 1.4rem; 
+            color: var(--accent); 
+            font-family: 'JetBrains Mono', monospace; 
+            font-weight: bold; 
+        }
+        .formula-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-sec); margin-bottom: 5px; }
+
+        @media(max-width: 768px) { 
+            .details-card { grid-template-columns: 1fr; } 
+            .illustration { order: -1; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div class="background-blobs"></div>
+
+    <div class="glass-panel details-card">
+        <div class="content-side">
+            <a href="index.html" class="back-link">← Вернуться в меню</a>
+            <h1 style="color: var(--accent); margin: 0 0 20px 0;">Куб (Гексаэдр)</h1>
+            <p><strong>Куб</strong> — это правильный шестигранник (гексаэдр), каждая грань которого представляет собой квадрат. Куб является одним из пяти <strong>Платоновых тел</strong>.</p>
+            <p>Он имеет **6** граней, **12** ребер и **8** вершин. Все его внутренние углы прямые (90°).</p>
+            
+            <div style="margin-top: 30px;">
+                <div class="formula-box">
+                    <div class="formula-label">Площадь поверхности (a — длина ребра)</div>
+                    <code>S = 6 · a²</code>
+                </div>
+                <div class="formula-box">
+                    <div class="formula-label">Объем</div>
+                    <code>V = a³</code>
+                </div>
+                <div class="formula-box">
+                    <div class="formula-label">Диагональ куба</div>
+                    <code>D = a · √3</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="illustration">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="cubeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:var(--accent); stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:var(--shape-border); stop-opacity:0.6" />
+                    </linearGradient>
+                </defs>
+                
+                <line x1="20" y1="35" x2="20" y2="65" stroke="var(--shape-border)" stroke-width="2.5"/>
+                <line x1="20" y1="65" x2="50" y2="50" stroke="var(--shape-border)" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 4"/>
+                <line x1="20" y1="35" x2="50" y2="50" stroke="var(--shape-border)" stroke-width="2.5"/>
+
+                <line x1="20" y1="65" x2="80" y2="35" stroke="var(--diagonal-color)" stroke-width="2.5" stroke-dasharray="4 2" opacity="0.8"/>
+                
+                <polygon points="50,20 80,35 50,50 20,35" fill="url(#cubeGrad)" opacity="0.3"/>
+                <polygon points="50,20 80,35 80,65 50,80" fill="url(#cubeGrad)" opacity="0.6"/>
+                <polygon points="50,20 20,35 20,65 50,80" fill="url(#cubeGrad)" opacity="0.4"/> 
+                
+                <line x1="50" y1="20" x2="50" y2="80" stroke="var(--shape-border)" stroke-width="2.5"/>
+                <line x1="80" y1="35" x2="80" y2="65" stroke="var(--shape-border)" stroke-width="2.5"/>
+                <line x1="50" y1="80" x2="80" y2="65" stroke="var(--shape-border)" stroke-width="2.5"/>
+                <line x1="50" y1="80" x2="20" y2="65" stroke="var(--shape-border)" stroke-width="2.5"/>
+                <line x1="50" y1="20" x2="80" y2="35" stroke="var(--shape-border)" stroke-width="2.5"/>
+                <line x1="50" y1="20" x2="20" y2="35" stroke="var(--shape-border)" stroke-width="2.5"/>
+                
+                <line x1="50" y1="50" x2="80" y2="35" stroke="var(--shape-border)" stroke-width="2.5"/> 
+                <line x1="50" y1="50" x2="80" y2="65" stroke="var(--shape-border)" stroke-width="1.5" opacity="0.5" stroke-dasharray="4 4"/>
+                
+                <text x="88" y="70" fill="var(--edge-label-color)" font-size="10" font-family="inherit" style="font-weight: bold;">a</text>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        if(localStorage.getItem('theme') === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</body>
+</html>

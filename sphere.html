@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сфера - MathVerse Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Локальные стили для этой страницы */
+        body { display: flex; align-items: center; justify-content: center; padding: 20px; }
+        .details-card {
+            max-width: 900px; width: 100%;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+            padding: 40px;
+        }
+        .illustration { display: flex; justify-content: center; align-items: center; }
+        .illustration svg { filter: drop-shadow(0 0 20px var(--accent-glow)); animation: float 6s ease-in-out infinite; }
+        
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+
+        .back-link {
+            display: inline-flex; align-items: center; gap: 10px;
+            text-decoration: none; color: var(--text-sec);
+            margin-bottom: 20px; font-weight: 500; transition: 0.3s;
+        }
+        .back-link:hover { color: var(--accent); transform: translateX(-5px); }
+        
+        .formula-box {
+            background: rgba(108, 92, 231, 0.1); border: 1px solid var(--accent);
+            padding: 15px; border-radius: 10px; margin-bottom: 15px;
+        }
+        .formula-box code { font-size: 1.4rem; color: var(--accent); font-family: 'Courier New', monospace; font-weight: bold; }
+        .formula-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-sec); margin-bottom: 5px; }
+
+        @media(max-width: 768px) { .details-card { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div class="background-blobs"></div>
+
+    <div class="glass-panel details-card">
+        <div class="content-side">
+            <a href="index.html" class="back-link">← Вернуться в меню</a>
+            <h1 style="color: var(--accent); margin: 0 0 20px 0;">Сфера</h1>
+            <p>Геометрическое место точек в пространстве, равноудаленных от некоторой заданной точки (центра).</p>
+            
+            <div style="margin-top: 30px;">
+                <div class="formula-box">
+                    <div class="formula-label">Площадь поверхности</div>
+                    <code>S = 4 · π · R²</code>
+                </div>
+                <div class="formula-box">
+                    <div class="formula-label">Объем шара</div>
+                    <code>V = (4/3) · π · R³</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="illustration">
+            <svg width="300" height="300" viewBox="0 0 200 200">
+                <defs>
+                    <radialGradient id="grad1" cx="30%" cy="30%" r="70%">
+                        <stop offset="0%" style="stop-color:var(--accent); stop-opacity:0.8" />
+                        <stop offset="100%" style="stop-color:#2d3436; stop-opacity:0.9" />
+                    </radialGradient>
+                    <filter id="glow">
+                        <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                        <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                
+                <ellipse cx="100" cy="100" rx="90" ry="25" fill="none" stroke="var(--accent)" stroke-width="1" stroke-dasharray="5,5" opacity="0.5"/>
+                
+                <circle cx="100" cy="100" r="90" fill="url(#grad1)" stroke="var(--accent)" stroke-width="2"/>
+                
+                <path d="M 10,100 A 90,25 0 0,0 190,100" fill="none" stroke="white" stroke-width="2" opacity="0.8"/>
+                
+                <ellipse cx="60" cy="60" rx="20" ry="10" fill="white" opacity="0.3" transform="rotate(-45 60 60)"/>
+            </svg>
+        </div>
+    </div>
+
+    <script>
+        // Синхронизация темы
+        if(localStorage.getItem('theme') === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+        }
+    </script>
+</body>
+</html>

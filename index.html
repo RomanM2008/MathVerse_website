@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathVerse Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .geo-card .geo-icon {
+            color: var(--accent); /* Цвет для обводки SVG */
+            width: 40px; 
+            height: 40px; 
+            background: none !important;
+            border: none !important;
+            box-sizing: content-box;
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <div class="background-blobs"></div>
+
+    <header class="glass-panel">
+        <div class="logo">
+            <span class="logo-icon">∑</span> MathVerse <span class="badge">PRO</span>
+        </div>
+        
+        <div class="theme-toggle-wrapper">
+            <input type="checkbox" id="theme-checkbox" class="theme-checkbox">
+            <label for="theme-checkbox" class="theme-label">
+                <span class="icon-sun">☀️</span>
+                <span class="icon-moon">🌙</span>
+                <div class="ball"></div>
+            </label>
+        </div>
+    </header>
+
+    <nav class="geo-nav">
+        <a href="sphere.html" class="geo-card glass-panel" title="Сфера">
+            <div class="geo-icon">
+                <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+                    <circle cx="50" cy="50" r="45" 
+                            fill="none" 
+                            stroke="currentColor" 
+                            stroke-width="5" />
+                </svg>
+            </div>
+            <span>Сфера</span>
+        </a>
+        <a href="cube.html" class="geo-card glass-panel" title="Куб">
+            <div class="geo-icon">
+                <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+                    <rect x="5" y="5" width="90" height="90" rx="10" 
+                          fill="none" 
+                          stroke="currentColor" 
+                          stroke-width="5" />
+                </svg>
+            </div>
+            <span>Куб</span>
+        </a>
+        <a href="pyramida.html" class="geo-card glass-panel" title="Пирамида">
+            <div class="geo-icon">
+                <svg viewBox="0 0 100 100" style="width: 100%; height: 100%;">
+                    <polygon points="50,5 5,95 95,95" 
+                             fill="none" 
+                             stroke="currentColor" 
+                             stroke-width="5"
+                             stroke-linejoin="round"
+                             stroke-linecap="round"/>
+                </svg>
+            </div>
+            <span>Пирамида</span>
+        </a>
+    </nav>
+
+    <div class="tabs-container glass-panel">
+        <button onclick="switchMode('3d')" class="tab-btn active" data-tab="3d">
+            <span class="tab-icon"></span> 3D Фигуры
+        </button>
+        <button onclick="switchMode('graph')" class="tab-btn" data-tab="graph">
+            <span class="tab-icon"></span> Графики
+        </button>
+        <button onclick="switchMode('fractal')" class="tab-btn" data-tab="fractal">
+            <span class="tab-icon"></span> Фракталы
+        </button>
+        <div class="tab-indicator"></div>
+    </div>
+
+    <main>
+        <section id="mode-3d" class="mode-section active-section">
+            <div class="content-wrapper">
+                <div class="controls-panel glass-panel fade-in-left">
+                    <h3>Выбор фигуры</h3>
+                    <div class="radio-group">
+                        <label class="custom-radio">
+                            <input type="radio" name="shape" value="cube" checked>
+                            <span class="radio-mark"></span> Куб
+                        </label>
+                        <label class="custom-radio">
+                            <input type="radio" name="shape" value="pyramid">
+                            <span class="radio-mark"></span> Пирамида
+                        </label>
+                        <label class="custom-radio">
+                            <input type="radio" name="shape" value="prism">
+                            <span class="radio-mark"></span> Призма
+                        </label>
+                        <label class="custom-radio">
+                            <input type="radio" name="shape" value="octahedron">
+                            <span class="radio-mark"></span> Октаэдр
+                        </label>
+                        <label class="custom-radio">
+                            <input type="radio" name="shape" value="tetrahedron">
+                            <span class="radio-mark"></span> Тетраэдр
+                        </label>
+                    </div>
+                    
+                    <div id="shape-info" class="info-card">
+                        <h4 id="shape-name">Куб</h4>
+                        <p id="shape-desc">Правильный гексаэдр.</p>
+                    </div>
+                    <p class="hint">💡 Зажми мышку, чтобы вращать</p>
+                </div>
+
+                <div class="viewport-3d glass-panel fade-in-up">
+                    <div class="scene">
+                        <div class="scene">
+                            <!-- CUBE (оставляем как есть) -->
+                            <div class="shape-container shape-cube active-shape" id="shape-cube">
+                                <div class="face front">Front</div><div class="face back">Back</div>
+                                <div class="face right">Right</div><div class="face left">Left</div>
+                                <div class="face top">Top</div><div class="face bottom">Bottom</div>
+                            </div>
+
+                            <!-- PYRAMID (square base) -->
+                            <div class="shape-container shape-pyramid" id="shape-pyramid" aria-hidden="true">
+                                <div class="face pyr-base"></div>
+                                <div class="face pyr-side s1"></div>
+                                <div class="face pyr-side s2"></div>
+                                <div class="face pyr-side s3"></div>
+                                <div class="face pyr-side s4"></div>
+                            </div>
+
+                            <!-- TRIANGULAR PRISM -->
+                            <div class="shape-container shape-prism" id="shape-prism" aria-hidden="true">
+                                <div class="face pri-base b1"></div>
+                                <div class="face pri-base b2"></div>
+                                <div class="face pri-side s1"></div>
+                                <div class="face pri-side s2"></div>
+                                <div class="face pri-side s3"></div>
+                            </div>
+
+                            <!-- OCTAHEDRON (8 triangular faces) -->
+                            <div class="shape-container shape-octahedron" id="shape-octahedron" aria-hidden="true">
+                                <div class="face oct-side o1"></div><div class="face oct-side o2"></div>
+                                <div class="face oct-side o3"></div><div class="face oct-side o4"></div>
+                                <div class="face oct-side o5"></div><div class="face oct-side o6"></div>
+                                <div class="face oct-side o7"></div><div class="face oct-side o8"></div>
+                            </div>
+
+                            <!-- TETRAHEDRON (4 triangular faces) -->
+                            <div class="shape-container shape-tetrahedron" id="shape-tetrahedron" aria-hidden="true">
+                                <div class="face tet-side t1"></div><div class="face tet-side t2"></div>
+                                <div class="face tet-side t3"></div><div class="face tet-side t4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mode-graph" class="mode-section">
+            <div class="graph-layout">
+                <div class="sidebar glass-panel" id="function-sidebar">
+                    <button class="close-sidebar" onclick="toggleSidebar()">×</button>
+                    <h3>Библиотека</h3>
+                    <button class="preset-btn" onclick="plotPreset('sin')">Wave (Sin)</button>
+                    <button class="preset-btn" onclick="plotPreset('parabola')">Parabola</button>
+                    <button class="preset-btn" onclick="plotPreset('complex')">Pulse</button>
+                    <button class="preset-btn" onclick="plotPreset('tan')">Tangent</button>
+                </div>
+                
+                <div class="main-graph glass-panel">
+                    <button class="menu-btn" onclick="toggleSidebar()">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <canvas id="graphCanvas" width="800" height="500"></canvas>
+                    <div class="input-bar">
+                        <span class="math-label">f(x) =</span>
+                        <input type="text" id="math-input" placeholder="Math.sin(x) * x">
+                        <button onclick="plotFromInput()" class="action-btn">Построить</button>
+                        <button onclick="clearGraph()" class="action-btn secondary">Очистить</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mode-fractal" class="mode-section">
+            <div class="fractal-wrapper glass-panel">
+                <div class="fractal-header">
+                    <h3>Дерево Пифагора</h3>
+                    <div class="range-wrapper">
+                        <label>Угол: <span id="angle-val">45°</span></label>
+                        <input type="range" id="angle-slider" min="0" max="120" value="45">
+                    </div>
+                </div>
+                <canvas id="fractalCanvas" width="800" height="500"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

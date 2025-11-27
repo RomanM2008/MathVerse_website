@@ -1,0 +1,397 @@
+:root {
+    /* Палитра (Светлая) */
+    --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    --glass-bg: rgba(255, 255, 255, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.5);
+    --text-main: #2d3436;
+    --text-sec: #636e72;
+    --accent: #6c5ce7;
+    --accent-glow: rgba(108, 92, 231, 0.4);
+    --shape-bg: rgba(108, 92, 231, 0.15);
+    --shape-border: #6c5ce7;
+    --card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+[data-theme="dark"] {
+    /* Палитра (Темная) */
+    --bg-gradient: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+    --glass-bg: rgba(20, 20, 35, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-main: #dfe6e9;
+    --text-sec: #b2bec3;
+    --accent: #00d2d3; /* Cyan Neon */
+    --accent-glow: rgba(0, 210, 211, 0.5);
+    --shape-bg: rgba(0, 210, 211, 0.1);
+    --shape-border: #00d2d3;
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+* { box-sizing: border-box; transition: color 0.3s, background-color 0.3s, border-color 0.3s; }
+
+body {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Красивые пятна на фоне */
+.background-blobs {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    background: 
+        radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 210, 211, 0.2) 0%, transparent 40%);
+    animation: pulseBg 10s infinite alternate;
+}
+@keyframes pulseBg { from { opacity: 0.5; } to { opacity: 1; } }
+
+/* --- GLASSMORPHISM SYSTEM --- */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    box-shadow: var(--card-shadow);
+}
+
+/* --- HEADER --- */
+header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 40px; margin: 20px 40px;
+}
+.logo { font-size: 1.5rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+.logo-icon { color: var(--accent); font-size: 1.8rem; }
+.badge { font-size: 0.7rem; background: var(--accent); color: white; padding: 2px 6px; border-radius: 4px; vertical-align: super; }
+
+/* Анимированный свитч */
+.theme-toggle-wrapper { position: relative; }
+.theme-checkbox { display: none; }
+.theme-label {
+    background-color: var(--text-sec);
+    width: 60px; height: 30px; border-radius: 50px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 5px; cursor: pointer; position: relative;
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.3);
+    transition: background-color 0.3s;
+}
+
+/* Стиль для шарика (Ball) */
+.theme-label .ball {
+    background-color: white; 
+    width: 24px; height: 24px;
+    border-radius: 50%; position: absolute; top: 3px; left: 3px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), background-color 0.4s, box-shadow 0.4s;
+}
+
+/* Стиль для иконок */
+.theme-label .icon-sun, .theme-label .icon-moon {
+    font-size: 16px; /* Размер иконок Font Awesome */
+    z-index: 1; 
+    user-select: none;
+    padding: 0 2px;
+    transition: color 0.4s;
+}
+
+/* Цвета иконок по умолчанию (Светлая тема) */
+.theme-label .icon-sun { color: #f39c12; /* Ярко-желтый */ }
+.theme-label .icon-moon { color: #ccc; }
+
+/* Активация Темной темы */
+.theme-checkbox:checked + .theme-label {
+     background-color: #333; /* Более темный фон для контраста */
+}
+
+/* Перемещение шарика и его неоновый стиль */
+.theme-checkbox:checked + .theme-label .ball { 
+    transform: translateX(30px); 
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+/* Изменение цвета иконок при активации Темной темы */
+.theme-checkbox:checked + .theme-label .icon-sun { 
+    color: #555; /* Солнце гаснет */
+}
+.theme-checkbox:checked + .theme-label .icon-moon { 
+    color: var(--accent); /* Луна светится */
+}
+
+/* --- NAVIGATION --- */
+.geo-nav { display: flex; justify-content: center; gap: 30px; margin: 30px 0; }
+.geo-card {
+    text-decoration: none; color: var(--text-main);
+    width: 100px; height: 120px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.geo-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(108, 92, 231, 0.2); }
+.geo-card .geo-icon {
+    color: var(--accent); /* Цвет для обводки SVG */
+    width: 40px; 
+    height: 40px; 
+    background: none !important;
+    border: none !important;
+    box-sizing: content-box;
+}
+
+/* --- TABS --- */
+.tabs-container {
+    max-width: 600px; margin: 0 auto 40px; display: flex;
+    justify-content: space-around; padding: 10px; position: relative;
+}
+.tab-btn {
+    background: none; border: none; padding: 10px 20px;
+    font-family: inherit; font-size: 1rem; color: var(--text-sec);
+    cursor: pointer; z-index: 2; transition: color 0.3s;
+}
+.tab-btn.active { color: var(--accent); font-weight: 700; }
+/* Полоска под табом */
+.tab-btn.active::after {
+    content: ''; display: block; width: 100%; height: 3px;
+    background: var(--accent); border-radius: 2px; margin-top: 5px;
+    animation: expandWidth 0.3s ease;
+}
+@keyframes expandWidth { from { width: 0; } to { width: 100%; } }
+
+/* --- MAIN SECTIONS --- */
+.mode-section { display: none; padding: 0 40px; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.active-section { display: block; }
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 3D MODE LAYOUT --- */
+.content-wrapper { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+.controls-panel { flex: 1; min-width: 250px; max-width: 350px; padding: 25px; height: fit-content; }
+.viewport-3d { flex: 2; min-width: 300px; height: 500px; display: flex; align-items: center; justify-content: center; perspective: 1000px; overflow: hidden; }
+
+/* Radio Inputs */
+.custom-radio { display: flex; align-items: center; margin-bottom: 15px; cursor: pointer; color: var(--text-sec); transition: 0.2s; }
+.custom-radio:hover { color: var(--text-main); }
+.custom-radio input { display: none; }
+.radio-mark {
+    width: 18px; height: 18px; border: 2px solid var(--text-sec);
+    border-radius: 50%; margin-right: 10px; position: relative;
+}
+.custom-radio input:checked + .radio-mark { border-color: var(--accent); }
+.custom-radio input:checked + .radio-mark::after {
+    content: ''; position: absolute; top: 3px; left: 3px;
+    width: 8px; height: 8px; background: var(--accent); border-radius: 50%;
+}
+
+.info-card { background: rgba(0,0,0,0.03); padding: 15px; border-radius: 10px; margin-top: 20px; border-left: 4px solid var(--accent); }
+.info-card h4 { margin: 0 0 5px 0; color: var(--accent); }
+.hint { font-size: 0.8rem; color: var(--text-sec); margin-top: 20px; opacity: 0.7; }
+
+/* --- 3D SCENE & SHAPES (обновлённые правила) --- */
+.scene { width: 200px; height: 200px; position: relative; transform-style: preserve-3d; transform: rotateX(-20deg) rotateY(30deg); cursor: grab; }
+.scene:active { cursor: grabbing; }
+
+.shape-container { display: none; position: absolute; width: 100%; height: 100%; transform-style: preserve-3d; left: 0; top: 0; }
+.active-shape { display: block; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+@keyframes popIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+.face {
+    position: absolute;
+    border: 2px solid var(--shape-border);
+    background: var(--shape-bg);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; color: var(--text-main);
+    backface-visibility: hidden;
+    box-shadow: 0 0 12px var(--accent-glow);
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ---- CUBE (оставляем) ---- */
+.shape-cube .face { width: 200px; height: 200px; }
+.shape-cube .front  { transform: translateZ(100px); }
+.shape-cube .back   { transform: rotateY(180deg) translateZ(100px); }
+.shape-cube .right  { transform: rotateY(90deg) translateZ(100px); }
+.shape-cube .left   { transform: rotateY(-90deg) translateZ(100px); }
+.shape-cube .top    { transform: rotateX(90deg) translateZ(100px); }
+.shape-cube .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+/* ---- PYRAMID (square base) ----
+   Подход: основание 200×200, вершина по центру над основанием.
+   Параметры:
+     half = 100 (половина основания)
+     height = 120 (визуальная высота пирамиды, можно менять)
+*/
+.shape-pyramid {
+    transform-origin: 50% 50%;
+}
+
+/* base */
+.shape-pyramid .pyr-base {
+    width: 200px; height: 200px;
+    transform: rotateX(90deg) translateZ(0px) translateY(100px); /* опускаем основание вниз по сцене, чтобы вершина была выше */
+    clip-path: inset(0); /* плоская площадь */
+    border: 2px solid var(--shape-border);
+    background: var(--shape-bg);
+}
+
+/* sides: используем треугольники, каждый поворачиваем вокруг нижней кромки */
+.shape-pyramid .pyr-side {
+    width: 200px; height: 141.42px; /* апофема для боковой грани ~141.42px */
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    transform-origin: 50% 100%;
+    /* делаем немного полупрозрачными для видимости внутренних граней */
+    border: none;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), var(--shape-bg));
+}
+
+/* Позиционирование четырёх граней вокруг основания.
+   translateZ(100px) ставит грань по краю основания (радиус = половина основания).
+   rotateX(-54deg) — визуально позволяет граням сходиться в вершине.
+*/
+.shape-pyramid .s1 { transform: rotateY(0deg)   translateZ(100px) rotateX(-54.7356deg) translateY(-20px); }
+.shape-pyramid .s2 { transform: rotateY(90deg)  translateZ(100px) rotateX(-54.7356deg) translateY(-20px); }
+.shape-pyramid .s3 { transform: rotateY(180deg) translateZ(100px) rotateX(-54.7356deg) translateY(-20px); }
+.shape-pyramid .s4 { transform: rotateY(-90deg) translateZ(100px) rotateX(-54.7356deg) translateY(-20px); }
+
+/* ---- TRIANGULAR PRISM (равносторонний основание) ----
+   Призма ориентирована вертикально (оси: Y вращает вокруг центра)
+   Основания — два треугольника; боковые — 3 прямоугольника.
+*/
+.shape-prism {
+    transform-origin: 50% 50%;
+}
+
+/* triangle bases */
+.shape-prism .pri-base {
+    width: 200px; height: 173.205px; /* высота равностороннего треугольника со стороной 200 */
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    border: none; background: var(--shape-bg);
+    display: block;
+}
+
+/* верхнее и нижнее основание (разнесены по Z) */
+.shape-prism .b1 { transform: translateZ(100px) translateY(-86.6px); }
+.shape-prism .b2 { transform: rotateX(180deg) translateZ(-100px) translateY(86.6px); }
+
+/* боковые прямоугольники — ширина = длина ребра (200), высота = глубина призмы (200) */
+.shape-prism .pri-side {
+    width: 200px; height: 200px; border: 2px solid var(--shape-border);
+    transform-origin: 50% 0%;
+}
+
+/* расположим три боковые грани по окружности (120°) */
+.shape-prism .s1 { transform: rotateY(0deg)   translateZ(100px) rotateX(90deg) translateY(-100px); }
+.shape-prism .s2 { transform: rotateY(120deg) translateZ(100px) rotateX(90deg) translateY(-100px); }
+.shape-prism .s3 { transform: rotateY(240deg) translateZ(100px) rotateX(90deg) translateY(-100px); }
+
+/* ---- OCTAHEDRON (регулярный октaэдр: 8 равносторонних треугольников) ----
+   Сборка: 4 треугольных грани верхней "пирамиды" и 4 — нижней.
+   Для компактности используем радиус ~ 86.6px (чтобы укладываться в 200px сцену).
+*/
+.shape-octahedron .oct-side {
+    width: 173.205px; height: 150px; /* треугольная панель */
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    border: none; background: var(--shape-bg);
+    transform-origin: 50% 66%;
+    position: absolute;
+}
+
+/* Верхние 4 */
+.shape-octahedron .o1 { transform: rotateY(0deg)   translateZ(86.6px) rotateX(-45deg) translateY(-18px); }
+.shape-octahedron .o2 { transform: rotateY(90deg)  translateZ(86.6px) rotateX(-45deg) translateY(-18px); }
+.shape-octahedron .o3 { transform: rotateY(180deg) translateZ(86.6px) rotateX(-45deg) translateY(-18px); }
+.shape-octahedron .o4 { transform: rotateY(-90deg) translateZ(86.6px) rotateX(-45deg) translateY(-18px); }
+
+/* Нижние 4 (перевернуты) */
+.shape-octahedron .o5 { transform: rotateY(0deg)   translateZ(-86.6px) rotateX(45deg) translateY(18px); transform-origin: 50% 34%; }
+.shape-octahedron .o6 { transform: rotateY(90deg)  translateZ(-86.6px) rotateX(45deg) translateY(18px); transform-origin: 50% 34%; }
+.shape-octahedron .o7 { transform: rotateY(180deg) translateZ(-86.6px) rotateX(45deg) translateY(18px); transform-origin: 50% 34%; }
+.shape-octahedron .o8 { transform: rotateY(-90deg) translateZ(-86.6px) rotateX(45deg) translateY(18px); transform-origin: 50% 34%; }
+
+/* ---- TETRAHEDRON (регулярный тетраэдр: 4 треугольные грани) ----
+   Сборка: 3 одинаковые боковые грани вокруг и одна сверху/снизу.
+   Радиус и высота подогнаны под 200px сцену.
+*/
+.shape-tetrahedron .tet-side {
+    width: 173.205px; height: 150px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    border: none; background: var(--shape-bg);
+    position: absolute; transform-origin: 50% 66%;
+}
+
+/* три боковые грани вокруг */
+.shape-tetrahedron .t1 { transform: rotateY(0deg)   translateZ(86.6px) rotateX(-35.26deg) translateY(-6px); }
+.shape-tetrahedron .t2 { transform: rotateY(120deg) translateZ(86.6px) rotateX(-35.26deg) translateY(-6px); }
+.shape-tetrahedron .t3 { transform: rotateY(240deg) translateZ(86.6px) rotateX(-35.26deg) translateY(-6px); }
+/* вершина / четвёртая грань */
+.shape-tetrahedron .t4 { transform: translateZ(-52px) rotateX(70.53deg); }
+
+
+/* --- GRAPH MODE --- */
+.graph-layout { display: flex; height: 500px; gap: 20px; position: relative; }
+.sidebar {
+    width: 250px; padding: 20px; display: flex; flex-direction: column; gap: 10px;
+    position: absolute; left: 0; top: 0; height: 100%; z-index: 10;
+    transform: translateX(-110%); transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.sidebar.open { transform: translateX(0); }
+.preset-btn {
+    padding: 12px; background: rgba(255,255,255,0.1); border: 1px solid var(--glass-border);
+    color: var(--text-main); cursor: pointer; border-radius: 8px; text-align: left; transition: 0.2s;
+}
+.preset-btn:hover { background: var(--accent); color: white; transform: translateX(5px); }
+.close-sidebar { align-self: flex-end; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-sec); }
+
+.main-graph { flex: 1; position: relative; padding: 10px; display: flex; flex-direction: column; }
+.menu-btn { position: absolute; top: 20px; left: 20px; background: var(--accent); border: none; width: 40px; height: 40px; border-radius: 8px; cursor: pointer; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; z-index: 5; }
+.menu-btn span { width: 20px; height: 2px; background: white; }
+
+canvas { width: 100%; height: 100%; border-radius: 10px; background: rgba(255,255,255,0.05); }
+
+.input-bar {
+    margin-top: 15px; display: flex; gap: 10px; align-items: center;
+    background: rgba(255,255,255,0.5); padding: 10px; border-radius: 10px;
+}
+#math-input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 6px; font-family: 'JetBrains Mono', monospace; }
+.action-btn { padding: 10px 20px; background: var(--accent); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 500; }
+.action-btn:hover { filter: brightness(1.1); transform: scale(1.05); }
+.action-btn.secondary { background: var(--text-sec); }
+
+/* --- FRACTAL MODE --- */
+.fractal-wrapper { padding: 20px; display: flex; flex-direction: column; height: 100%; }
+.fractal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.range-wrapper { display: flex; align-items: center; gap: 10px; }
+input[type=range] { accent-color: var(--accent); }
+
+/* Responsive */
+@media (max-width: 768px) {
+    header { padding: 10px 20px; margin: 10px; }
+    .content-wrapper { flex-direction: column; }
+    .graph-layout { flex-direction: column; }
+    .sidebar { width: 100%; height: auto; bottom: 0; left: 0; top: auto; transform: translateY(110%); border-radius: 20px 20px 0 0; }
+    .sidebar.open { transform: translateY(0); }
+    .tabs-container { margin-bottom: 20px; }
+    .mode-section { padding: 0 20px; }
+}
+/* --- FIX: DARK THEME for function input in graph calculator --- */
+
+[data-theme="dark"] .input-bar {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] #math-input {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] #math-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
